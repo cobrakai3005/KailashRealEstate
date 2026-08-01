@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kailash Real Estate — Premium Homes in Bhopal Since 1990</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F172A;
+    --ink-soft:#5B6472;
+    --gold:#B9902E;
+    --gold-soft:#E4CE97;
+    --paper:#F7F7F5;
+    --line:#E4E3DD;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); font-family:'Inter',sans-serif; color:var(--ink);}
+  .font-display{font-family:'Fraunces',serif;}
+  .font-mono{font-family:'Space Mono',monospace;}
+  .eyebrow{font-family:'Space Mono',monospace; letter-spacing:.18em; text-transform:uppercase; font-size:.7rem;}
+  .divider{width:32px; height:1px; background:var(--gold);}
+  .navbar-transparent{background:transparent;}
+  .navbar-solid{background:rgba(247,247,245,0.92); backdrop-filter:blur(8px); box-shadow:0 1px 0 var(--line);}
+  .navlink{position:relative;}
+  .navlink::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .25s ease;}
+  .navlink.active::after,.navlink:hover::after{width:100%;}
+  .btn-gold{background:var(--gold); color:#fff;}
+  .btn-gold:hover{background:#a17f28;}
+  .card-hover{transition:transform .35s ease, box-shadow .35s ease;}
+  .card-hover:hover{transform:translateY(-6px); box-shadow:0 24px 48px -20px rgba(15,23,42,.25);}
+  .counter{font-variant-numeric: tabular-nums;}
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .fab{transition:transform .2s ease;}
+  .fab:hover{transform:scale(1.08);}
+  ::selection{background:var(--gold-soft);}
+  .skeleton{background:linear-gradient(90deg,#eceae3 25%,#f5f4ef 37%,#eceae3 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite;}
+  @keyframes shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+  /* Custom cursor */
+  .cursor-dot{position:fixed; top:0; left:0; width:8px; height:8px; border-radius:50%; background:var(--gold); pointer-events:none; z-index:100; transform:translate(-50%,-50%); transition:opacity .2s ease;}
+  .cursor-ring{position:fixed; top:0; left:0; width:38px; height:38px; border-radius:50%; border:1px solid var(--gold); pointer-events:none; z-index:100; transform:translate(-50%,-50%); transition:width .2s ease, height .2s ease, opacity .2s ease; opacity:.55;}
+  .cursor-ring.hover{width:72px; height:72px; opacity:1;}
+  .cursor-label{position:fixed; top:0; left:0; pointer-events:none; z-index:101; transform:translate(-50%,-50%); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#fff; opacity:0; transition:opacity .2s ease;}
+  .cursor-label.show{opacity:1;}
+  body.custom-cursor-active{cursor:none;}
+  body.custom-cursor-active a, body.custom-cursor-active button, body.custom-cursor-active input, body.custom-cursor-active select{cursor:none;}
+  @media (hover:none){ .cursor-dot,.cursor-ring,.cursor-label{display:none !important;} }
+
+  /* Before / after slider */
+  .before-after-wrap{position:relative; overflow:hidden;}
+  .before-after-handle{position:absolute; top:0; bottom:0; width:2px; background:var(--gold-soft); pointer-events:none; transform:translateX(-1px);}
+  .before-after-handle::after{content:'⇔'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; background:var(--gold); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px;}
+
+  /* Master plan */
+  .plot{cursor:pointer; transition:opacity .2s ease, transform .2s ease;}
+  .plot:hover{opacity:.8; transform:scale(1.05);}
+
+  /* Quiz */
+  .quiz-option{transition:border-color .2s ease, background .2s ease;}
+  .quiz-option:hover{border-color:var(--gold); background:var(--paper);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .card-hover:hover{transform:none;}
+    .cursor-dot,.cursor-ring,.cursor-label{display:none !important;}
+  }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div class="cursor-label" id="cursor-label"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-40 navbar-transparent transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+    <a href="#" class="font-display text-xl tracking-tight nav-text text-zinc-800 font-black transition-colors duration-300" id="logo-text">KAILASH</a>
+    <div class="hidden lg:flex items-center gap-10 eyebrow" id="nav-links">
+      <a href="#projects" class="navlink nav-text text-zinc-700 font-black transition-colors duration-300 active">Projects</a>
+      <a href="#emi" class="navlink nav-text text-zinc-700 font-black transition-colors duration-300">EMI Calculator</a>
+      <a href="#why" class="navlink nav-text text-zinc-700 font-black transition-colors duration-300">Why Kailash</a>
+      <a href="#gallery" class="navlink nav-text text-zinc-700 font-black transition-colors duration-300">Gallery</a>
+      <a href="#reviews" class="navlink nav-text text-zinc-700 font-black transition-colors duration-300">Reviews</a>
+      <a href="#contact" class="navlink nav-text text-zinc-700 font-black transition-colors duration-300">Contact</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <button id="shortlist-btn" class="relative nav-text text-white transition-colors duration-300" aria-label="Open shortlist">
+        <span class="text-xl">♡</span>
+        <span id="shortlist-count" class="hidden absolute -top-2 -right-3 bg-[var(--gold)] text-white text-[10px] w-4 h-4 rounded-full items-center justify-center">0</span>
+      </button>
+      <a href="#visit" class="hidden lg:inline-block btn-gold px-6 py-3 eyebrow text-white">Book Site Visit</a>
+      <button id="menu-btn" class="lg:hidden flex flex-col gap-1.5 w-8 nav-text text-white transition-colors duration-300" aria-label="Open menu">
+        <span class="h-px w-full bg-current"></span>
+        <span class="h-px w-full bg-current"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-[var(--paper)] border-t border-[var(--line)] px-6 py-6 flex flex-col gap-5 eyebrow">
+    <a href="#projects">Projects</a>
+    <a href="#emi">EMI Calculator</a>
+    <a href="#why">Why Kailash</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#visit" class="btn-gold text-center py-3">Book Site Visit</a>
+  </div>
+</nav>
+
+<!-- ===================== SHORTLIST DRAWER ===================== -->
+<div id="shortlist-drawer" class="fixed inset-0 z-50 hidden">
+  <div id="shortlist-backdrop" class="absolute inset-0 bg-[var(--ink)]/60"></div>
+  <div class="absolute top-0 right-0 h-full w-full max-w-sm bg-white p-6 lg:p-8 overflow-y-auto">
+    <div class="flex items-center justify-between mb-8">
+      <h3 class="font-display text-2xl">Your Shortlist</h3>
+      <button id="shortlist-close" aria-label="Close shortlist" class="text-2xl leading-none">✕</button>
+    </div>
+    <div id="shortlist-empty" class="text-sm text-[var(--ink-soft)]">No properties saved yet. Tap the ♡ on any project card to save it here.</div>
+    <div id="shortlist-items" class="space-y-4"></div>
+  </div>
+</div>
+
+<!-- ===================== COMPARE BAR ===================== -->
+<div id="compare-bar" class="hidden fixed bottom-16 lg:bottom-0 left-0 right-0 z-40 bg-[var(--ink)] text-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between gap-4">
+    <p class="text-sm"><span id="compare-count">0</span> projects selected for comparison</p>
+    <div class="flex gap-3">
+      <button id="compare-clear" class="eyebrow border border-white/30 px-4 py-2">Clear</button>
+      <button id="compare-open" class="btn-gold eyebrow px-5 py-2">Compare →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPARE MODAL ===================== -->
+<div id="compare-modal" class="fixed inset-0 z-50 hidden">
+  <div id="compare-modal-backdrop" class="absolute inset-0 bg-[var(--ink)]/70"></div>
+  <button id="compare-modal-close" aria-label="Close comparison" class="fixed top-4 right-4 lg:top-6 lg:right-6 w-10 h-10 rounded-full bg-[var(--paper)] flex items-center justify-center text-xl z-[60] border border-[var(--line)] shadow-lg">✕</button>
+  <div class="absolute inset-0 flex items-start justify-center p-4 lg:p-8 overflow-y-auto">
+    <div class="compare-card bg-white w-full max-w-4xl my-8 relative p-6 lg:p-10">
+      <h3 class="font-display text-3xl mb-8">Compare Projects</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm min-w-[500px]">
+          <tbody id="compare-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<!-- <header class="relative min-h-screen flex items-end" style="background:var(--ink);">
+  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop" alt="Kailash Golden Nest project exterior at dusk" class="absolute inset-0 w-full h-full object-cover opacity-60">
+  <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(15,23,42,.55) 0%, rgba(15,23,42,.35) 40%, rgba(15,23,42,.95) 100%);"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pb-16 pt-40 w-full text-[#F7F7F5]">
+    <p class="eyebrow text-[var(--gold-soft)] mb-6">Bhopal · Est. 1990 · RERA Approved</p>
+    <h1 class="font-display text-[13vw] leading-[0.95] lg:text-[6.2rem] font-medium max-w-4xl">
+      Building Premium<br>
+      Homes in Bhopal <span class="italic font-normal text-[var(--gold-soft)]">Since 1990</span>
+    </h1>
+    <p class="mt-8 max-w-xl text-lg text-white/75">Trusted by 500+ families across Bhopal's most sought-after addresses. Thirty-five years of handing over keys, not just apartments.</p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href="#projects" class="bg-white text-[var(--ink)] px-8 py-4 eyebrow hover:bg-[var(--gold-soft)] transition-colors">View Projects</a>
+      <a href="#visit" class="border border-white/40 px-8 py-4 eyebrow hover:border-white transition-colors">Schedule Site Visit</a>
+    </div>
+
+    <div class="mt-14 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-8 text-sm text-white/70">
+      <span>✓ RERA Approved Projects</span>
+      <span>✓ 35+ Years Experience</span>
+      <span>✓ Premium Locations</span>
+    </div>
+  </div>
+</header> -->
+<!-- ===================== NEW HERO SECTION ===================== -->
+<section id="hero" class="relative pt-24 pb-12 px-4 lg:px-8 bg-[var(--paper)]">
+  <div class="relative w-full h-[85vh] lg:h-[90vh] rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl">
+    
+    <!-- Hero Backgrounds -->
+    <img id="hero-day" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2000&auto=format&fit=crop" 
+         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 z-10" alt="Modern home day view">
+    
+    <img id="hero-night" src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=2000&auto=format&fit=crop" 
+         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 z-0" alt="Modern home night view">
+
+    <!-- Dark Overlay (Subtle) -->
+    <div class="absolute inset-0 bg-black/20 z-10"></div>
+
+    <!-- DAY / NIGHT TOGGLE -->
+    <div class="absolute top-8 left-1/2 -translate-x-1/2 z-30">
+      <div class="flex items-center bg-white/10 backdrop-blur-md p-1 rounded-full border border-white/20">
+        <button id="set-day" class="flex items-center gap-2 px-6 py-2 rounded-full text-xs eyebrow transition-all bg-white text-black">
+          <span>☀️</span> Living Room
+        </button>
+        <button id="set-night" class="flex items-center gap-2 px-6 py-2 rounded-full text-xs eyebrow transition-all text-white hover:bg-white/10">
+          <span>🌙</span> Bed Room
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO CONTENT -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white z-20 px-6">
+      <h1 class="font-display text-[12vw] lg:text-[7rem] leading-[0.9] mb-6 tracking-tight">
+        elevating <br>
+        the way <br>
+        <span class="italic">you live</span>
+      </h1>
+      <p class="eyebrow text-white/80 tracking-[0.3em] text-[10px] lg:text-xs">
+        A modern vision of <span class="text-white">Bhopal 2026</span>
+      </p>
+      
+      <!-- CTA Button within Hero -->
+      <div class="mt-12">
+        <a href="#projects" class="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all duration-500">
+           <span class="text-xl">↓</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ===================== STAT STRIP ===================== -->
+<section class="bg-[var(--ink)] text-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10 border-t border-white/10">
+    <div class="py-10 px-4 lg:px-8">
+      <p class="font-display text-4xl counter" data-count="35">0</p>
+      <p class="eyebrow text-white/50 mt-2">Years Experience</p>
+    </div>
+    <div class="py-10 px-4 lg:px-8">
+      <p class="font-display text-4xl"><span class="counter" data-count="500">0</span>+</p>
+      <p class="eyebrow text-white/50 mt-2">Happy Families</p>
+    </div>
+    <div class="py-10 px-4 lg:px-8">
+      <p class="font-display text-4xl"><span class="counter" data-count="15">0</span>+</p>
+      <p class="eyebrow text-white/50 mt-2">Projects Delivered</p>
+    </div>
+    <div class="py-10 px-4 lg:px-8">
+      <p class="font-display text-4xl">100%</p>
+      <p class="eyebrow text-white/50 mt-2">Legal Documentation</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SEARCH / FILTER ===================== -->
+<section class="relative z-20 -mt-5 px-6 lg:px-10">
+  <div class="max-w-5xl mx-auto bg-white shadow-[0_24px_60px_-20px_rgba(15,23,42,.35)] p-6 lg:p-8">
+    <p class="eyebrow text-[var(--gold)] mb-1">Find your home</p>
+    <h3 class="font-display text-2xl mb-6">Search Properties</h3>
+    <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" onsubmit="return false;">
+      <select class="border border-[var(--line)] px-4 py-3 text-sm bg-[var(--paper)]">
+        <option>Location</option>
+        <option>E-8 Extension</option>
+        <option>Kolar Road</option>
+        <option>Bawadiya Kalan</option>
+        <option>Hoshangabad Road</option>
+      </select>
+      <select class="border border-[var(--line)] px-4 py-3 text-sm bg-[var(--paper)]">
+        <option>Budget</option>
+        <option>Under ₹80 L</option>
+        <option>₹80 L – ₹1.2 Cr</option>
+        <option>₹1.2 Cr – ₹2 Cr</option>
+        <option>₹2 Cr+</option>
+      </select>
+      <select class="border border-[var(--line)] px-4 py-3 text-sm bg-[var(--paper)]">
+        <option>Property Type</option>
+        <option>Duplex</option>
+        <option>Apartment</option>
+        <option>Villa</option>
+        <option>Plot</option>
+      </select>
+      <select class="border border-[var(--line)] px-4 py-3 text-sm bg-[var(--paper)]">
+        <option>Bedrooms</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+        <option>4 BHK</option>
+        <option>5+ BHK</option>
+      </select>
+      <button class="btn-gold py-3 eyebrow">Search</button>
+    </form>
+  </div>
+</section>
+
+<!-- 2. PROPERTY MATCHMAKER QUIZ - Place above 'Featured Projects' -->
+
+<section id="quiz" class="max-w-4xl mx-auto px-6 py-20">
+  <div class="bg-white border border-[var(--line)] p-8 lg:p-12 shadow-sm">
+    
+    <!-- Intro -->
+    <div id="quiz-intro" class="text-center">
+      <span class="eyebrow text-[var(--gold)]">Digital Concierge</span>
+      <h2 class="font-display text-3xl mt-2 mb-6">Find your <span class="italic">perfect match</span> in 30 seconds</h2>
+      <p class="text-[var(--ink-soft)] mb-8">Tell us your lifestyle preferences, and our algorithm will highlight the project that fits you best.</p>
+      <button onclick="startQuiz()" class="btn-gold px-10 py-4 eyebrow">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Content -->
+    <div id="quiz-content" class="hidden">
+      <!-- Step 1 -->
+      <div id="step-1" class="quiz-step">
+        <p class="eyebrow mb-6 text-[var(--ink-soft)] text-center">Question 01 / 04</p>
+        <h3 class="font-display text-2xl mb-8 text-center">How do you prefer to spend your mornings?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button onclick="recordAnswer('luxury', 2)" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)] transition-all">
+            <span class="block font-medium mb-1">Morning Walk in Greenery</span>
+            <span class="block text-xs text-[var(--ink-soft)]">Prefer townships & private gardens</span>
+          </button>
+          <button onclick="recordAnswer('urban', 2)" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)] transition-all">
+            <span class="block font-medium mb-1">Coffee on a High-rise Balcony</span>
+            <span class="block text-xs text-[var(--ink-soft)]">Prefer premium apartments & city views</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step-2" class="quiz-step hidden">
+        <p class="eyebrow mb-6 text-[var(--ink-soft)] text-center">Question 02 / 04</p>
+        <h3 class="font-display text-2xl mb-8 text-center">Who are you moving in with?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button onclick="recordAnswer('urban', 3)" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)]">
+            <span class="block font-medium mb-1">Nuclear Family / Couple</span>
+            <span class="block text-xs text-[var(--ink-soft)]">I need 2 or 3 BHK with smart space</span>
+          </button>
+          <button onclick="recordAnswer('luxury', 3)" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)]">
+            <span class="block font-medium mb-1">Joint Family / Multi-Gen</span>
+            <span class="block text-xs text-[var(--ink-soft)]">I need 4+ BHK with privacy floors</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="step-3" class="quiz-step hidden">
+        <p class="eyebrow mb-6 text-[var(--ink-soft)] text-center">Question 03 / 04</p>
+        <h3 class="font-display text-2xl mb-8 text-center">What is your "Must-Have" priority?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button onclick="recordAnswer('urban', 4)" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)]">
+            <span class="block font-medium mb-1">Central Connectivity</span>
+            <span class="block text-xs text-[var(--ink-soft)]">Close to malls, AIIMS, and schools</span>
+          </button>
+          <button onclick="recordAnswer('luxury', 4)" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)]">
+            <span class="block font-medium mb-1">Elite Exclusivity</span>
+            <span class="block text-xs text-[var(--ink-soft)]">A gated community with a private club</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div id="step-4" class="quiz-step hidden">
+        <p class="eyebrow mb-6 text-[var(--ink-soft)] text-center">Question 04 / 04</p>
+        <h3 class="font-display text-2xl mb-8 text-center">When do you want to move?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button onclick="recordAnswer('ready', 'end')" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)]">
+            <span class="block font-medium mb-1">Immediate / Within 3 Months</span>
+            <span class="block text-xs text-[var(--ink-soft)]">I am looking for 'Ready to Move' only</span>
+          </button>
+          <button onclick="recordAnswer('planned', 'end')" class="quiz-option border border-[var(--line)] p-6 text-left hover:border-[var(--gold)]">
+            <span class="block font-medium mb-1">Planning for Future</span>
+            <span class="block text-xs text-[var(--ink-soft)]">I can wait 1-2 years for the best amenities</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="quiz-result" class="hidden text-center">
+      <div class="mb-6 inline-block p-4 rounded-full bg-[var(--paper)]">✨</div>
+      <span class="eyebrow text-[var(--gold)]">Your Ideal Match</span>
+      <h3 class="font-display text-4xl mt-2 mb-4" id="match-name">Golden Nest</h3>
+      <p id="match-desc" class="text-[var(--ink-soft)] mb-8 max-w-md mx-auto">Based on your love for privacy and green spaces, we recommend our Duplex Villas in E-8.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#projects" onclick="resetQuiz()" class="btn-gold px-8 py-3 eyebrow">Explore Property</a>
+        <button onclick="resetQuiz()" class="border border-[var(--line)] px-8 py-3 eyebrow">Retake Quiz</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  let currentStep = 1;
+  let scores = { luxury: 0, urban: 0, ready: false };
+
+  function startQuiz() {
+    document.getElementById('quiz-intro').classList.add('hidden');
+    document.getElementById('quiz-content').classList.remove('hidden');
+  }
+
+  function recordAnswer(category, next) {
+    // Track scores
+    if (category === 'luxury') scores.luxury++;
+    if (category === 'urban') scores.urban++;
+    if (category === 'ready') scores.ready = true;
+
+    // Hide current step
+    document.getElementById(`step-${currentStep}`).classList.add('hidden');
+
+    if (next === 'end') {
+      showResults();
+    } else {
+      currentStep = next;
+      document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+    }
+  }
+
+  function showResults() {
+    document.getElementById('quiz-content').classList.add('hidden');
+    const resultDiv = document.getElementById('quiz-result');
+    const nameEl = document.getElementById('match-name');
+    const descEl = document.getElementById('match-desc');
+
+    let match = "";
+    let desc = "";
+
+    // Logic for matching
+    if (scores.luxury > scores.urban) {
+      if (scores.ready) {
+        match = "Golden Nest";
+        desc = "Perfect for you! Our ready-to-move-in duplexes in E-8 offer the space and greenery you desire immediately.";
+      } else {
+        match = "Kailash Villa Row";
+        desc = "Since you prefer exclusivity and can wait for the best, these upcoming elite villas on Hoshangabad road are your future.";
+      }
+    } else {
+      match = "Emerald Heights";
+      desc = "You value smart urban living! Emerald Heights offers modern amenities and great connectivity for your family.";
+    }
+
+    nameEl.textContent = match;
+    descEl.textContent = desc;
+    resultDiv.classList.remove('hidden');
+  }
+
+  function resetQuiz() {
+    currentStep = 1;
+    scores = { luxury: 0, urban: 0, ready: false };
+    document.getElementById('quiz-result').classList.add('hidden');
+    document.getElementById('quiz-intro').classList.remove('hidden');
+    // Ensure all steps are hidden except step 1 for the next run
+    document.querySelectorAll('.quiz-step').forEach(step => step.classList.add('hidden'));
+    document.getElementById('step-1').classList.remove('hidden');
+  }
+</script>
+
+
+<!-- ===================== FEATURED PROJECTS ===================== -->
+<section id="projects" class="max-w-7xl mx-auto px-6 lg:px-10 py-28">
+  <div class="flex items-end justify-between flex-wrap gap-6 mb-14 reveal">
+    <div>
+      <div class="flex items-center gap-3 mb-3"><span class="divider"></span><span class="eyebrow text-[var(--gold)]">Featured Projects</span></div>
+      <h2 class="font-display text-4xl lg:text-5xl">Addresses worth <span class="italic text-[var(--gold)]">arriving home to</span></h2>
+    </div>
+    <a href="#" class="eyebrow border-b border-[var(--ink)] pb-1">View All Projects →</a>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <!-- Card 1 -->
+    <div class="bg-white card-hover reveal">
+      <div class="relative overflow-hidden h-64">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover cursor-target" data-cursor-label="View" alt="Golden Nest duplex homes in E-8 Extension, Bhopal">
+        <span class="absolute top-4 left-4 bg-white/95 text-[var(--ink)] text-xs px-3 py-1 eyebrow">Ready to Move</span>
+        <div class="absolute top-4 right-4 flex flex-col items-end gap-2">
+          <span class="bg-[var(--ink)]/85 text-white text-xs px-3 py-1 eyebrow">RERA</span>
+          <button class="save-btn w-9 h-9 rounded-full bg-white/95 flex items-center justify-center text-lg" data-project="golden-nest" aria-label="Save Golden Nest to shortlist">♡</button>
+        </div>
+        <span class="absolute bottom-4 left-4 bg-[var(--gold)] text-white text-xs px-3 py-1 eyebrow">6 of 24 units left</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="font-display text-2xl">Golden Nest</h3>
+          <label class="flex items-center gap-1.5 text-[11px] text-[var(--ink-soft)] shrink-0 pt-1.5">
+            <input type="checkbox" class="compare-check" data-project="golden-nest"> Compare
+          </label>
+        </div>
+        <p class="text-[var(--gold)] font-mono text-lg mt-1">₹1.15 Cr onwards</p>
+        <div class="mt-4 grid grid-cols-2 gap-y-2 text-sm text-[var(--ink-soft)]">
+          <span>3 & 4 BHK Duplex</span>
+          <span>E-8 Extension</span>
+          <span>2,100 – 2,850 sq.ft.</span>
+          <span>Possession: Ready</span>
+        </div>
+        <p class="mt-3 text-xs text-[var(--ink-soft)]">✓ Vastu Compliant Layout</p>
+        <button data-project="golden-nest" class="view-details mt-6 inline-block eyebrow border-b border-[var(--ink)] pb-1">View Details →</button>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="bg-white card-hover reveal">
+      <div class="relative overflow-hidden h-64">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover cursor-target" data-cursor-label="View" alt="Emerald Heights apartments on Kolar Road, Bhopal">
+        <span class="absolute top-4 left-4 bg-white/95 text-[var(--ink)] text-xs px-3 py-1 eyebrow">Under Construction</span>
+        <div class="absolute top-4 right-4 flex flex-col items-end gap-2">
+          <span class="bg-[var(--ink)]/85 text-white text-xs px-3 py-1 eyebrow">RERA</span>
+          <button class="save-btn w-9 h-9 rounded-full bg-white/95 flex items-center justify-center text-lg" data-project="emerald-heights" aria-label="Save Emerald Heights to shortlist">♡</button>
+        </div>
+        <span class="absolute bottom-4 left-4 bg-[var(--gold)] text-white text-xs px-3 py-1 eyebrow">14 of 40 units left</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="font-display text-2xl">Emerald Heights</h3>
+          <label class="flex items-center gap-1.5 text-[11px] text-[var(--ink-soft)] shrink-0 pt-1.5">
+            <input type="checkbox" class="compare-check" data-project="emerald-heights"> Compare
+          </label>
+        </div>
+        <p class="text-[var(--gold)] font-mono text-lg mt-1">₹68 L onwards</p>
+        <div class="mt-4 grid grid-cols-2 gap-y-2 text-sm text-[var(--ink-soft)]">
+          <span>2 & 3 BHK Apartment</span>
+          <span>Kolar Road</span>
+          <span>1,150 – 1,650 sq.ft.</span>
+          <span>Possession: Dec 2027</span>
+        </div>
+        <p class="mt-3 text-xs text-[var(--ink-soft)]">✓ Vastu Compliant Layout</p>
+        <button data-project="emerald-heights" class="view-details mt-6 inline-block eyebrow border-b border-[var(--ink)] pb-1">View Details →</button>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="bg-white card-hover reveal">
+      <div class="relative overflow-hidden h-64">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Kailash Villa Row Houses on Hoshangabad Road, Bhopal">
+        <span class="absolute top-4 left-4 bg-white/95 text-[var(--ink)] text-xs px-3 py-1 eyebrow">Launching Soon</span>
+        <div class="absolute top-4 right-4 flex flex-col items-end gap-2">
+          <span class="bg-[var(--ink)]/85 text-white text-xs px-3 py-1 eyebrow">RERA</span>
+          <button class="save-btn w-9 h-9 rounded-full bg-white/95 flex items-center justify-center text-lg" data-project="kailash-villa-row" aria-label="Save Kailash Villa Row to shortlist">♡</button>
+        </div>
+        <span class="absolute bottom-4 left-4 bg-[var(--gold)] text-white text-xs px-3 py-1 eyebrow">18 of 20 units left</span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="font-display text-2xl">Kailash Villa Row</h3>
+          <label class="flex items-center gap-1.5 text-[11px] text-[var(--ink-soft)] shrink-0 pt-1.5">
+            <input type="checkbox" class="compare-check" data-project="kailash-villa-row"> Compare
+          </label>
+        </div>
+        <p class="text-[var(--gold)] font-mono text-lg mt-1">₹1.95 Cr onwards</p>
+        <div class="mt-4 grid grid-cols-2 gap-y-2 text-sm text-[var(--ink-soft)]">
+          <span>4 BHK Villa</span>
+          <span>Hoshangabad Road</span>
+          <span>3,200 sq.ft.</span>
+          <span>Possession: Jun 2028</span>
+        </div>
+        <p class="mt-3 text-xs text-[var(--ink-soft)]">✓ Vastu Compliant Layout</p>
+        <button data-project="kailash-villa-row" class="view-details mt-6 inline-block eyebrow border-b border-[var(--ink)] pb-1">View Details →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECT DETAIL MODAL ===================== -->
+<div id="project-modal" class="fixed inset-0 z-50 hidden">
+  <div id="modal-backdrop" class="absolute inset-0 bg-[var(--ink)]/70"></div>
+  <button id="modal-close" aria-label="Close" class="fixed top-4 right-4 lg:top-6 lg:right-6 w-10 h-10 rounded-full bg-white flex items-center justify-center text-xl z-[60] border border-[var(--line)] shadow-lg">✕</button>
+  <div class="absolute inset-0 flex items-start lg:items-center justify-center p-4 lg:p-8 overflow-y-auto">
+    <div class="modal-card bg-white w-full max-w-3xl my-8 lg:my-0 relative">
+      <img id="modal-image" src="" alt="" class="w-full h-64 lg:h-80 object-cover">
+      <div class="p-6 lg:p-10">
+        <p class="eyebrow text-[var(--gold)] mb-2" id="modal-status"></p>
+        <h3 class="font-display text-3xl lg:text-4xl mb-2" id="modal-title"></h3>
+        <p class="font-mono text-xl text-[var(--gold)] mb-6" id="modal-price"></p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-b border-[var(--line)] py-6 mb-6">
+          <div><p class="eyebrow text-[var(--ink-soft)] mb-1">Configuration</p><p id="modal-config" class="font-medium"></p></div>
+          <div><p class="eyebrow text-[var(--ink-soft)] mb-1">Location</p><p id="modal-location" class="font-medium"></p></div>
+          <div><p class="eyebrow text-[var(--ink-soft)] mb-1">Area</p><p id="modal-area" class="font-medium"></p></div>
+          <div><p class="eyebrow text-[var(--ink-soft)] mb-1">Possession</p><p id="modal-possession" class="font-medium"></p></div>
+        </div>
+        <div class="mb-8">
+          <p class="eyebrow text-[var(--ink-soft)] mb-3">Amenities</p>
+          <div id="modal-amenities" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-8 mb-8 border-t border-[var(--line)] pt-8">
+          <div>
+            <p class="eyebrow text-[var(--ink-soft)] mb-3">Neighborhood Snapshot</p>
+            <ul id="modal-locality" class="space-y-2 text-sm"></ul>
+          </div>
+          <div>
+            <p class="eyebrow text-[var(--ink-soft)] mb-3">Price / sq.ft. — Last 5 Years</p>
+            <div id="modal-appreciation" class="flex items-end gap-3 h-28"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="#contact" data-close-modal class="btn-gold px-8 py-4 eyebrow">Book Site Visit</a>
+          <a href="#" class="border border-[var(--line)] px-8 py-4 eyebrow">Download Brochure</a>
+        </div>
+        <p class="text-xs text-[var(--ink-soft)] mt-6">Floor plans, drone video and a full virtual tour for this project are available on the dedicated property page — this preview covers the essentials for now.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EMI CALCULATOR ===================== -->
+<section id="emi" class="max-w-7xl mx-auto px-6 lg:px-10 py-28">
+  <div class="flex items-center gap-3 mb-3 reveal"><span class="divider"></span><span class="eyebrow text-[var(--gold)]">Plan Your Financing</span></div>
+  <h2 class="font-display text-4xl lg:text-5xl mb-12 reveal">Know your <span class="italic text-[var(--gold)]">EMI</span> before you visit</h2>
+  <div class="grid lg:grid-cols-2 gap-12 bg-[var(--ink)] text-white p-8 lg:p-12 reveal">
+    <div class="space-y-8">
+      <div>
+        <div class="flex justify-between items-baseline mb-2">
+          <label for="emi-amount" class="eyebrow text-white/60">Loan Amount</label>
+          <span id="emi-amount-value" class="font-mono text-lg text-[var(--gold-soft)]">₹80,00,000</span>
+        </div>
+        <input id="emi-amount" type="range" min="1000000" max="30000000" step="100000" value="8000000" class="w-full accent-[var(--gold)]">
+      </div>
+      <div>
+        <div class="flex justify-between items-baseline mb-2">
+          <label for="emi-rate" class="eyebrow text-white/60">Interest Rate</label>
+          <span id="emi-rate-value" class="font-mono text-lg text-[var(--gold-soft)]">8.5%</span>
+        </div>
+        <input id="emi-rate" type="range" min="6.5" max="12" step="0.1" value="8.5" class="w-full accent-[var(--gold)]">
+      </div>
+      <div>
+        <div class="flex justify-between items-baseline mb-2">
+          <label for="emi-tenure" class="eyebrow text-white/60">Loan Tenure</label>
+          <span id="emi-tenure-value" class="font-mono text-lg text-[var(--gold-soft)]">20 years</span>
+        </div>
+        <input id="emi-tenure" type="range" min="5" max="30" step="1" value="20" class="w-full accent-[var(--gold)]">
+      </div>
+    </div>
+    <div class="flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/15 pt-8 lg:pt-0 lg:pl-12">
+      <p class="eyebrow text-white/50 mb-2">Estimated Monthly EMI</p>
+      <p id="emi-monthly" class="font-display text-5xl text-[var(--gold-soft)] mb-8">₹0</p>
+      <div class="grid grid-cols-2 gap-6 text-sm">
+        <div><p class="eyebrow text-white/50 mb-1">Total Interest</p><p id="emi-interest" class="font-medium">₹0</p></div>
+        <div><p class="eyebrow text-white/50 mb-1">Total Payment</p><p id="emi-total" class="font-medium">₹0</p></div>
+      </div>
+      <p class="text-xs text-white/40 mt-8">Indicative only. Actual EMI depends on your lender, credit profile and processing terms.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Insert this updated code into your project -->
+
+<!-- 1. MATERIAL PALETTE (Quality Standards) - Place after 'Why Kailash' -->
+<section class="py-24 bg-[#F1F0EA] border-y border-[var(--line)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center gap-3 mb-3 reveal"><span class="divider"></span><span class="eyebrow text-[var(--gold)]">The Kailash Standard</span></div>
+    <h2 class="font-display text-4xl mb-16">Built with <span class="italic text-[var(--gold)]">uncompromising</span> quality</h2>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-12">
+      <div class="reveal">
+        <p class="font-mono text-[var(--gold)] mb-4 text-xs">FLOORING</p>
+        <h4 class="font-display text-xl mb-3">Italian Marble</h4>
+        <p class="text-sm text-[var(--ink-soft)]">Mirror-polished Grade A Statuario or equivalent in living and dining areas.</p>
+      </div>
+      <div class="reveal">
+        <p class="font-mono text-[var(--gold)] mb-4 text-xs">FITTINGS</p>
+        <h4 class="font-display text-xl mb-3">Kohler & Jaquar</h4>
+        <p class="text-sm text-[var(--ink-soft)]">Premium thermostatic valves and high-flow showers in all master suites.</p>
+      </div>
+      <div class="reveal">
+        <p class="font-mono text-[var(--gold)] mb-4 text-xs">WINDOWS</p>
+        <h4 class="font-display text-xl mb-3">UPVC Fenesta</h4>
+        <p class="text-sm text-[var(--ink-soft)]">Sound-insulating double-glazed windows for peace and energy efficiency.</p>
+      </div>
+      <div class="reveal">
+        <p class="font-mono text-[var(--gold)] mb-4 text-xs">ELECTRICAL</p>
+        <h4 class="font-display text-xl mb-3">Legrand / Schneider</h4>
+        <p class="text-sm text-[var(--ink-soft)]">Fire-retardant cabling with automated touch-panel options available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  -->
+
+<!-- 3. CONSTRUCTION SLIDER - Place after 'Why Kailash' -->
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-24">
+  <!-- Text Header: Now centered and full width -->
+  <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+    <div class="flex items-center justify-center gap-3 mb-4">
+      <span class="divider"></span>
+      <span class="eyebrow text-[var(--gold)]">Project Timeline</span>
+      <span class="divider"></span>
+    </div>
+    <h2 class="font-display text-4xl lg:text-5xl mb-6">From blueprint to <span class="italic text-[var(--gold)]">reality</span></h2>
+    <p class="text-[var(--ink-soft)] text-lg">Slide to see our progress at <strong>Emerald Heights</strong>. We believe in visual transparency at every stage of construction.</p>
+  </div>
+
+  <!-- Container: Now full width horizontally -->
+  <div class="before-after-wrap aspect-[21/9] md:aspect-[16/7] relative shadow-2xl overflow-hidden cursor-ew-resize rounded-sm" id="timeline-container">
+    
+    <!-- AFTER IMAGE (The Background - Stays Still) -->
+    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1200" 
+         class="absolute inset-0 w-full h-full object-cover select-none" alt="After">
+    
+    <!-- BEFORE IMAGE (The Foreground - Clipped by the Width of this Div) -->
+    <div id="before-box" class="absolute inset-0 w-1/2 overflow-hidden border-r-2 border-white/50 z-10">
+      <!-- CRITICAL: This image MUST have the width of the main container via JS -->
+      <img src="https://plus.unsplash.com/premium_photo-1681690860621-57d749a22f34?q=80&w=1170&auto=format&fit=crop" 
+           class="absolute inset-0 h-full object-cover grayscale select-none" 
+           id="before-img-actual" 
+           alt="Before">
+    </div>
+
+    <!-- SLIDER HANDLE -->
+    <input type="range" min="0" max="100" value="50" 
+           class="absolute inset-0 w-full h-full opacity-0 z-30 cursor-ew-resize" 
+           id="timeline-slider">
+    
+    <!-- DECORATIVE LINE -->
+    <div id="timeline-line" class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-white z-20 pointer-events-none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[var(--gold)] text-white rounded-full flex items-center justify-center shadow-2xl border-2 border-white">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" class="rotate-90" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Labels -->
+    <div class="absolute top-6 left-6 z-20 eyebrow text-white bg-black/40 px-3 py-1 backdrop-blur-sm rounded-sm pointer-events-none">Site: Nov 2023</div>
+    <div class="absolute top-6 right-6 z-20 eyebrow text-white bg-black/40 px-3 py-1 backdrop-blur-sm rounded-sm pointer-events-none">Current Status</div>
+  </div>
+</section>
+
+
+<script>
+  function initTimeline() {
+    const slider = document.getElementById('timeline-slider');
+    const beforeBox = document.getElementById('before-box');
+    const beforeImg = document.getElementById('before-img-actual');
+    const line = document.getElementById('timeline-line');
+    const container = document.getElementById('timeline-container');
+
+    function sync() {
+      const val = slider.value + '%';
+      beforeBox.style.width = val;
+      line.style.left = val;
+      
+      // CRITICAL STEP: 
+      // This ensures the "Before" image is ALWAYS the same width 
+      // as the whole container, even when its parent (beforeBox) is small.
+      beforeImg.style.width = container.offsetWidth + 'px';
+    }
+
+    slider.addEventListener('input', sync);
+    window.addEventListener('resize', sync);
+    // Sync once images are likely loaded/rendered
+    setTimeout(sync, 100); 
+  }
+  
+  // Call this after the script loads
+  initTimeline();
+</script>
+
+<!-- 4. STAMP DUTY CALCULATOR - Place below EMI section -->
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-28">
+  <div class="bg-[var(--paper)] border border-[var(--line)] p-8 lg:p-12">
+    <div class="grid lg:grid-cols-3 gap-12">
+      <div class="lg:col-span-1">
+        <h3 class="font-display text-2xl mb-4">Registry Calculator</h3>
+        <p class="text-sm text-[var(--ink-soft)] leading-relaxed">Estimated charges for property registration in Madhya Pradesh (Bhopal Municipal limits). Rates vary by gender and location.</p>
+      </div>
+      <div class="lg:col-span-2 grid sm:grid-cols-2 gap-8">
+        <div>
+          <label class="eyebrow text-xs mb-2 block">Agreement Value (₹)</label>
+          <input type="number" id="reg-value" value="5000000" class="w-full bg-white border border-[var(--line)] px-4 py-3 text-sm focus:border-[var(--gold)] outline-none">
+          
+          <label class="eyebrow text-xs mt-6 mb-2 block">Owner Category</label>
+          <select id="reg-gender" class="w-full bg-white border border-[var(--line)] px-4 py-3 text-sm focus:border-[var(--gold)] outline-none">
+            <option value="male">Male (Standard - 12.5%)</option>
+            <option value="female">Female (Subsidized - 10.5%)</option>
+            <option value="joint">Joint (Male + Female - 11.5%)</option>
+          </select>
+        </div>
+        <div class="bg-white border border-[var(--line)] p-6 flex flex-col justify-center">
+          <p class="eyebrow text-[var(--ink-soft)] mb-1">Total Registry Cost</p>
+          <p id="total-registry" class="font-display text-4xl text-[var(--gold)] mb-4">₹6,25,000</p>
+          <div class="text-[11px] space-y-1 text-[var(--ink-soft)] font-mono">
+            <div class="flex justify-between"><span>Stamp Duty:</span><span id="stamp-only">₹4,75,000</span></div>
+            <div class="flex justify-between"><span>Registration Fee (3%):</span><span id="reg-only">₹1,50,000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LEGAL TRANSPARENCY VAULT - Place before Footer -->
+<!-- 5. LEGAL TRANSPARENCY VAULT -->
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-32">
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+    <div class="max-w-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="divider"></span>
+        <span class="eyebrow text-[var(--gold)]">Legal & Compliance</span>
+      </div>
+      <h2 class="font-display text-4xl lg:text-5xl leading-tight">
+        A foundation built on <br>
+        <span class="italic text-[var(--gold)]">total transparency</span>
+      </h2>
+    </div>
+    <div class="hidden md:block">
+      <p class="text-[var(--ink-soft)] text-sm font-mono uppercase tracking-widest border-l border-[var(--line)] pl-6">
+        Verified by <br>Legal Experts
+      </p>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)] border border-[var(--line)] overflow-hidden shadow-2xl">
+    
+    <!-- Card 1: RERA -->
+    <div class="group bg-white p-10 transition-all duration-500 hover:bg-[var(--paper)]">
+      <div class="flex justify-between items-start mb-12">
+        <div class="w-12 h-12 flex items-center justify-center text-[var(--gold)] group-hover:scale-110 transition-transform duration-500">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-10 h-10">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+          </svg>
+        </div>
+        <span class="font-mono text-[10px] text-[var(--gold-soft)] group-hover:text-[var(--gold)] transition-colors">01 / VAULT</span>
+      </div>
+      <h3 class="font-display text-2xl mb-4">RERA Registered</h3>
+      <p class="text-sm text-[var(--ink-soft)] leading-relaxed mb-6">Every project is registered under MP-RERA, ensuring timely delivery and financial discipline.</p>
+      <div class="h-px w-0 group-hover:w-full bg-[var(--gold)] transition-all duration-700"></div>
+    </div>
+
+    <!-- Card 2: T&CP -->
+    <div class="group bg-white p-10 transition-all duration-500 hover:bg-[var(--paper)]">
+      <div class="flex justify-between items-start mb-12">
+        <div class="w-12 h-12 flex items-center justify-center text-[var(--gold)] group-hover:scale-110 transition-transform duration-500">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-10 h-10">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-10.5v.75m.01 0a.75.75 0 1 1-.01-1.5.75.75 0 0 1 .01 1.5ZM2.25 18.003V12c0-1.232.586-2.328 1.506-3.029C5.454 7.762 7.617 7.125 10 7.125s4.546.637 6.244 1.846c.92.701 1.506 1.797 1.506 3.029v5.803M3.31 19.167a9.964 9.964 0 0 0 6.69 2.583 9.964 9.964 0 0 0 6.69-2.583m-13.38 0c-.149-.094-.298-.194-.446-.3a.75.75 0 0 1 0-1.25c.148-.106.297-.206.446-.3m13.38 0c.149-.094.298-.194.446-.3a.75.75 0 0 0 0-1.25c-.148-.106-.297-.206-.446-.3M13.5 7.125V6.625a.75.75 0 0 0-1.5 0v.5" />
+          </svg>
+        </div>
+        <span class="font-mono text-[10px] text-[var(--gold-soft)] group-hover:text-[var(--gold)] transition-colors">02 / VAULT</span>
+      </div>
+      <h3 class="font-display text-2xl mb-4">T&CP Approved</h3>
+      <p class="text-sm text-[var(--ink-soft)] leading-relaxed mb-6">Fully compliant layouts verified by the Town & Country Planning Department of Bhopal.</p>
+      <div class="h-px w-0 group-hover:w-full bg-[var(--gold)] transition-all duration-700"></div>
+    </div>
+
+    <!-- Card 3: Bank -->
+    <div class="group bg-white p-10 transition-all duration-500 hover:bg-[var(--paper)]">
+      <div class="flex justify-between items-start mb-12">
+        <div class="w-12 h-12 flex items-center justify-center text-[var(--gold)] group-hover:scale-110 transition-transform duration-500">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-10 h-10">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" />
+          </svg>
+        </div>
+        <span class="font-mono text-[10px] text-[var(--gold-soft)] group-hover:text-[var(--gold)] transition-colors">03 / VAULT</span>
+      </div>
+      <h3 class="font-display text-2xl mb-4">Bank Approved</h3>
+      <p class="text-sm text-[var(--ink-soft)] leading-relaxed mb-6">Pre-approved project funding and home loans from leading nationalized and private banks.</p>
+      <div class="h-px w-0 group-hover:w-full bg-[var(--gold)] transition-all duration-700"></div>
+    </div>
+
+    <!-- Card 4: Title -->
+    <div class="group bg-white p-10 transition-all duration-500 hover:bg-[var(--paper)]">
+      <div class="flex justify-between items-start mb-12">
+        <div class="w-12 h-12 flex items-center justify-center text-[var(--gold)] group-hover:scale-110 transition-transform duration-500">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-10 h-10">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751A11.959 11.959 0 0 1 12 2.714Z" />
+          </svg>
+        </div>
+        <span class="font-mono text-[10px] text-[var(--gold-soft)] group-hover:text-[var(--gold)] transition-colors">04 / VAULT</span>
+      </div>
+      <h3 class="font-display text-2xl mb-4">Title Clear</h3>
+      <p class="text-sm text-[var(--ink-soft)] leading-relaxed mb-6">Complete peace of mind with 30-year search reports and litigation-free property titles.</p>
+      <div class="h-px w-0 group-hover:w-full bg-[var(--gold)] transition-all duration-700"></div>
+    </div>
+
+  </div>
+  
+  <div class="mt-12 text-center reveal">
+    <p class="text-xs text-[var(--ink-soft)] font-mono uppercase tracking-[0.2em]">
+      All Documents are available for inspection at our <a href="#contact" class="text-[var(--gold)] border-b border-[var(--gold-soft)] hover:border-[var(--gold)] transition-colors">Arera Colony Office</a>
+    </p>
+  </div>
+</section>
+
+
+
+<!-- ===================== WHY KAILASH ===================== -->
+<section id="why" class="bg-white py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <div class="flex items-center gap-3 mb-3"><span class="divider"></span><span class="eyebrow text-[var(--gold)]">Why Kailash</span></div>
+      <h2 class="font-display text-4xl lg:text-5xl mb-8">A studio built on <span class="italic text-[var(--gold)]">trust</span>, not just transactions</h2>
+      <p class="text-[var(--ink-soft)] text-lg mb-10 max-w-lg">Real estate is the largest purchase most families make. We've spent thirty-five years making sure every buyer signs with confidence — clean titles, honest timelines, and homes that are exactly what was promised.</p>
+      <div class="space-y-6">
+        <div class="flex gap-4">
+          <span class="font-mono text-[var(--gold)] text-sm pt-1">01</span>
+          <div><h4 class="font-medium mb-1">Fully Legal Documentation</h4><p class="text-sm text-[var(--ink-soft)]">Every title verified, every approval on record before we break ground.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <span class="font-mono text-[var(--gold)] text-sm pt-1">02</span>
+          <div><h4 class="font-medium mb-1">On-Time Possession</h4><p class="text-sm text-[var(--ink-soft)]">A track record families check with each other before they check with us.</p></div>
+        </div>
+        <div class="flex gap-4">
+          <span class="font-mono text-[var(--gold)] text-sm pt-1">03</span>
+          <div><h4 class="font-medium mb-1">Premium Locations Only</h4><p class="text-sm text-[var(--ink-soft)]">Every project sits where Bhopal is actually growing, not where land is cheap.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 reveal">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=900&auto=format&fit=crop" class="w-full h-72 object-cover" alt="Modern living room interior in a Kailash home">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=900&auto=format&fit=crop" class="w-full h-72 object-cover mt-10" alt="Kailash Real Estate project construction site">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA BAND ===================== -->
+<section id="visit" class="py-24 px-6 lg:px-10" style="background:var(--ink);">
+  <div class="max-w-4xl mx-auto text-center text-white">
+    <h2 class="font-display text-4xl lg:text-5xl mb-4">Ready to visit your <span class="italic text-[var(--gold-soft)]">future home</span>?</h2>
+    <p class="text-white/70 mb-10">Schedule a free, no-obligation site visit with our team this week.</p>
+    <a href="#contact" class="btn-gold inline-block px-10 py-4 eyebrow">Book Visit</a>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery" class="max-w-7xl mx-auto px-6 lg:px-10 py-28">
+  <div class="flex items-center gap-3 mb-3 reveal"><span class="divider"></span><span class="eyebrow text-[var(--gold)]">Gallery</span></div>
+  <h2 class="font-display text-4xl lg:text-5xl mb-12 reveal">Spaces that <span class="italic text-[var(--gold)]">outlast every season</span></h2>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[180px]">
+    <img class="w-full h-full object-cover col-span-2 row-span-2 reveal" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop" alt="Aerial drone view of a Kailash township project">
+    <img class="w-full h-full object-cover reveal" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop" alt="Landscaped garden amenity at a Kailash project">
+    <img class="w-full h-full object-cover reveal" src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=800&auto=format&fit=crop" alt="Kitchen interior in a model apartment">
+    <img class="w-full h-full object-cover row-span-2 reveal" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=800&auto=format&fit=crop" alt="Clubhouse and swimming pool amenity">
+    <img class="w-full h-full object-cover col-span-2 reveal" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=1200&auto=format&fit=crop" alt="Master bedroom interior with balcony view">
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="reviews" class="bg-white py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center gap-3 mb-3 reveal"><span class="divider"></span><span class="eyebrow text-[var(--gold)]">Customer Stories</span></div>
+    <h2 class="font-display text-4xl lg:text-5xl mb-14 reveal">Families who <span class="italic text-[var(--gold)]">moved in</span></h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="border border-[var(--line)] p-8 reveal">
+        <p class="text-[var(--gold)] mb-4">★★★★★</p>
+        <p class="text-lg mb-6 leading-relaxed">Buying our home with Kailash was a smooth experience from booking to registry. No surprises, no delays.</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover" alt="Photo of Ritu Sharma, Golden Nest resident">
+          <div><p class="font-medium">Ritu Sharma</p><p class="text-sm text-[var(--ink-soft)]">Golden Nest, E-8 Extension</p></div>
+        </div>
+      </div>
+      <div class="border border-[var(--line)] p-8 reveal">
+        <p class="text-[var(--gold)] mb-4">★★★★★</p>
+        <p class="text-lg mb-6 leading-relaxed">Possession happened exactly on the promised date. In this market, that alone earns a family's trust.</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?q=80&w=200&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover" alt="Photo of Anil Mehta, Emerald Heights resident">
+          <div><p class="font-medium">Anil Mehta</p><p class="text-sm text-[var(--ink-soft)]">Emerald Heights, Kolar Road</p></div>
+        </div>
+      </div>
+      <div class="border border-[var(--line)] p-8 reveal">
+        <p class="text-[var(--gold)] mb-4">★★★★★</p>
+        <p class="text-lg mb-6 leading-relaxed">The site visit team answered every legal question before we signed. That's rare, and it's why we chose Kailash.</p>
+        <div class="flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?q=80&w=200&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover" alt="Photo of Priya Nair, Kailash Villa Row resident">
+          <div><p class="font-medium">Priya Nair</p><p class="text-sm text-[var(--ink-soft)]">Kailash Villa Row</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ===================== CONTACT FORM + MAP ===================== -->
+<section id="contact" class="max-w-7xl mx-auto px-6 lg:px-10 py-28 grid lg:grid-cols-2 gap-12">
+  <div class="reveal">
+    <div class="flex items-center gap-3 mb-3"><span class="divider"></span><span class="eyebrow text-[var(--gold)]">Get in touch</span></div>
+    <h2 class="font-display text-4xl mb-8">Talk with <span class="italic text-[var(--gold)]">us</span></h2>
+    <form class="space-y-4" onsubmit="return false;">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <input placeholder="Name" class="border border-[var(--line)] px-4 py-3 text-sm bg-white">
+        <input placeholder="Phone" class="border border-[var(--line)] px-4 py-3 text-sm bg-white">
+      </div>
+      <input placeholder="Email" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-white">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <select class="border border-[var(--line)] px-4 py-3 text-sm bg-white text-[var(--ink-soft)]">
+          <option>Budget</option>
+          <option>Under ₹80 L</option>
+          <option>₹80 L – ₹1.2 Cr</option>
+          <option>₹1.2 Cr – ₹2 Cr</option>
+          <option>₹2 Cr+</option>
+        </select>
+        <select class="border border-[var(--line)] px-4 py-3 text-sm bg-white text-[var(--ink-soft)]">
+          <option>Preferred Project</option>
+          <option>Golden Nest</option>
+          <option>Emerald Heights</option>
+          <option>Kailash Villa Row</option>
+        </select>
+      </div>
+      <input type="date" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-white text-[var(--ink-soft)]">
+      <textarea placeholder="Message" rows="4" class="w-full border border-[var(--line)] px-4 py-3 text-sm bg-white"></textarea>
+      <button class="btn-gold w-full py-4 eyebrow">Request Site Visit</button>
+    </form>
+  </div>
+  <div class="reveal">
+    <div class="w-full h-full min-h-[420px] border border-[var(--line)]">
+      <iframe title="Kailash Real Estate office location map" src="https://www.google.com/maps?q=Bhopal,Madhya+Pradesh&output=embed" class="w-full h-full min-h-[420px] grayscale-[20%]" style="border:0;" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="text-white pt-20 pb-8" style="background:var(--ink);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid md:grid-cols-4 gap-10 border-b border-white/10 pb-14">
+    <div>
+      <p class="font-display text-xl mb-4">KAILASH</p>
+      <p class="text-white/60 text-sm max-w-xs">Building premium homes across Bhopal since 1990. RERA registered, 500+ families strong.</p>
+      <div class="flex gap-4 mt-6 text-white/60">
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="LinkedIn">IN</a>
+      </div>
+    </div>
+    <div class="eyebrow">
+      <p class="text-white/40 mb-4">Company</p>
+      <ul class="space-y-3 normal-case font-sans text-sm text-white/70">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="eyebrow">
+      <p class="text-white/40 mb-4">Contact</p>
+      <ul class="space-y-3 normal-case font-sans text-sm text-white/70">
+        <li>E-7 Arera Colony, Bhopal, MP</li>
+        <li>+91 98XXX XXXXX</li>
+        <li>info@kailashrealestate.in</li>
+      </ul>
+    </div>
+    <div class="eyebrow">
+      <p class="text-white/40 mb-4">Office Hours</p>
+      <ul class="space-y-3 normal-case font-sans text-sm text-white/70">
+        <li>Mon – Sat: 10:00 AM – 7:00 PM</li>
+        <li>Sunday: By Appointment</li>
+        <li class="pt-2 text-white/40 text-xs">RERA Reg. No. PXXXXXXXXXXXX</li>
+      </ul>
+    </div>
+  </div>
+  <p class="text-center text-white/40 text-xs mt-8">© 2026 Kailash Real Estate. All rights reserved.</p>
+</footer>
+
+<!-- ===================== FLOATING ACTION BUTTONS ===================== -->
+<div class="fixed right-5 bottom-24 lg:bottom-8 z-40 flex flex-col gap-3">
+  <a href="https://wa.me/919800000000" class="fab bg-[#25D366] w-14 h-14 rounded-full flex items-center justify-center shadow-lg text-white text-xl" aria-label="Chat on WhatsApp">☎</a>
+  <a href="tel:+919800000000" class="fab bg-[var(--ink)] w-14 h-14 rounded-full flex items-center justify-center shadow-lg text-white text-xl" aria-label="Call us">📞</a>
+</div>
+
+<!-- Mobile bottom bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-[var(--ink)] text-white grid grid-cols-2 divide-x divide-white/10">
+  <a href="tel:+919800000000" class="py-4 text-center eyebrow">Call Now</a>
+  <a href="https://wa.me/919800000000" class="py-4 text-center eyebrow">WhatsApp</a>
+</div>
+
+<script>
+
+
+// DAY / NIGHT TOGGLE LOGIC
+const dayBtn = document.getElementById('set-day');
+const nightBtn = document.getElementById('set-night');
+const dayImg = document.getElementById('hero-day');
+const nightImg = document.getElementById('hero-night');
+
+function toggleHero(mode) {
+  if (mode === 'night') {
+    // Switch to Night
+    dayImg.style.opacity = '0';
+    nightImg.style.opacity = '1';
+    
+    // Update Buttons
+    nightBtn.classList.add('bg-white', 'text-black');
+    nightBtn.classList.remove('text-white');
+    dayBtn.classList.remove('bg-white', 'text-black');
+    dayBtn.classList.add('text-white');
+  } else {
+    // Switch to Day
+    dayImg.style.opacity = '1';
+    nightImg.style.opacity = '0';
+    
+    // Update Buttons
+    dayBtn.classList.add('bg-white', 'text-black');
+    dayBtn.classList.remove('text-white');
+    nightBtn.classList.remove('bg-white', 'text-black');
+    nightBtn.classList.add('text-white');
+  }
+}
+
+dayBtn.addEventListener('click', () => toggleHero('day'));
+nightBtn.addEventListener('click', () => toggleHero('night'));
+  // Sticky navbar background swap
+  const nav = document.getElementById('navbar');
+  const navTextEls = document.querySelectorAll('.nav-text');
+  function onScroll(){
+    if(window.scrollY > 60){
+      nav.classList.remove('navbar-transparent');
+      nav.classList.add('navbar-solid');
+      navTextEls.forEach(l=>{ l.classList.remove('text-white'); l.classList.add('text-[var(--ink)]'); });
+    } else {
+      nav.classList.add('navbar-transparent');
+      nav.classList.remove('navbar-solid');
+      navTextEls.forEach(l=>{ l.classList.add('text-white'); l.classList.remove('text-[var(--ink)]'); });
+    }
+  }
+  document.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navAnchors = document.querySelectorAll('.navlink');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navAnchors.forEach(a=>a.classList.remove('active'));
+        const match = document.querySelector(`.navlink[href="#${e.target.id}"]`);
+        if(match) match.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-50% 0px -45% 0px'});
+  sections.forEach(s=>io.observe(s));
+
+  // Reveal on scroll
+  const revealIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); revealIo.unobserve(e.target); }
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>revealIo.observe(el));
+
+  // Project detail modal
+  const projectData = {
+    'golden-nest': {
+      title: 'Golden Nest', price: '₹1.15 Cr onwards', status: 'Ready to Move', unitsLeft: '6 of 24 units left',
+      config: '3 & 4 BHK Duplex', location: 'E-8 Extension', area: '2,100 – 2,850 sq.ft.', possession: 'Ready to Move',
+      image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop',
+      amenities: ['Clubhouse','Swimming Pool','Landscaped Garden','24x7 Security','Covered Parking','Power Backup'],
+      locality: ['DPS E-8, 1.2 km away','Bansal Hospital, 2.5 km away','BRTS corridor, 5 min walk','Proposed metro line nearby'],
+      appreciation: [4200, 4550, 4900, 5350, 5800]
+    },
+    'emerald-heights': {
+      title: 'Emerald Heights', price: '₹68 L onwards', status: 'Under Construction', unitsLeft: '14 of 40 units left',
+      config: '2 & 3 BHK Apartment', location: 'Kolar Road', area: '1,150 – 1,650 sq.ft.', possession: 'Dec 2027',
+      image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1200&auto=format&fit=crop',
+      amenities: ['Kids Play Area','Gymnasium','Rainwater Harvesting','CCTV Surveillance','Visitor Parking'],
+      locality: ['Kendriya Vidyalaya, 2 km away','People\'s Hospital, 3.1 km away','Kolar Road market, 10 min drive','Upcoming IT park nearby'],
+      appreciation: [3100, 3300, 3600, 3950, 4300]
+    },
+    'kailash-villa-row': {
+      title: 'Kailash Villa Row', price: '₹1.95 Cr onwards', status: 'Launching Soon', unitsLeft: '18 of 20 units left',
+      config: '4 BHK Villa', location: 'Hoshangabad Road', area: '3,200 sq.ft.', possession: 'Jun 2028',
+      image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200&auto=format&fit=crop',
+      amenities: ['Private Garden','Rooftop Terrace','Gated Community','Servant Quarters','EV Charging Point'],
+      locality: ['Campion School, 3 km away','AIIMS Bhopal, 6 km away','Hoshangabad Rd highway access','Riverside greenbelt nearby'],
+      appreciation: [4800, 5100, 5600, 6200, 6900]
+    }
+  };
+
+  const modal = document.getElementById('project-modal');
+  function openModal(key){
+    const p = projectData[key];
+    if(!p) return;
+    document.getElementById('modal-image').src = p.image;
+    document.getElementById('modal-image').alt = p.title + ' project photo';
+    document.getElementById('modal-status').textContent = p.status;
+    document.getElementById('modal-title').textContent = p.title;
+    document.getElementById('modal-price').textContent = p.price;
+    document.getElementById('modal-config').textContent = p.config;
+    document.getElementById('modal-location').textContent = p.location;
+    document.getElementById('modal-area').textContent = p.area;
+    document.getElementById('modal-possession').textContent = p.possession;
+    const amenitiesEl = document.getElementById('modal-amenities');
+    amenitiesEl.innerHTML = '';
+    p.amenities.forEach(a=>{
+      const span = document.createElement('span');
+      span.className = 'text-xs px-3 py-1.5 bg-[var(--paper)] border border-[var(--line)]';
+      span.textContent = a;
+      amenitiesEl.appendChild(span);
+    });
+    const localityEl = document.getElementById('modal-locality');
+    localityEl.innerHTML = '';
+    p.locality.forEach(item=>{
+      const li = document.createElement('li');
+      li.className = 'text-[var(--ink-soft)] flex gap-2';
+      li.innerHTML = '<span class="text-[var(--gold)]">›</span><span>' + item + '</span>';
+      localityEl.appendChild(li);
+    });
+    const chartEl = document.getElementById('modal-appreciation');
+    chartEl.innerHTML = '';
+    const years = ['2022','2023','2024','2025','2026'];
+    const maxVal = Math.max(...p.appreciation);
+    p.appreciation.forEach((val, i)=>{
+      const col = document.createElement('div');
+      col.className = 'flex-1 flex flex-col items-center justify-end h-full gap-1';
+      const barWrap = document.createElement('div');
+      barWrap.className = 'w-full flex items-end justify-center h-full';
+      const bar = document.createElement('div');
+      bar.className = 'w-4/5 bg-[var(--gold)]';
+      bar.style.height = Math.round((val/maxVal)*100) + '%';
+      barWrap.appendChild(bar);
+      const label = document.createElement('span');
+      label.className = 'text-[10px] text-[var(--ink-soft)]';
+      label.textContent = years[i];
+      col.appendChild(barWrap);
+      col.appendChild(label);
+      chartEl.appendChild(col);
+    });
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.view-details').forEach(btn=>{
+    btn.addEventListener('click', ()=> openModal(btn.dataset.project));
+  });
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e)=>{ if(!e.target.closest('.modal-card')) closeModal(); });
+  document.querySelectorAll('[data-close-modal]').forEach(el=> el.addEventListener('click', closeModal));
+  document.addEventListener('keydown', (e)=>{
+    if(e.key !== 'Escape') return;
+    closeModal();
+    if(!compareModal.classList.contains('hidden')) closeCompareModal();
+    if(!shortlistDrawer.classList.contains('hidden')) closeShortlist();
+  });
+
+  // ===== Shortlist (save) =====
+  const SHORTLIST_KEY = 'kailash-shortlist';
+  function getShortlist(){
+    try{ return JSON.parse(localStorage.getItem(SHORTLIST_KEY)) || []; }catch(e){ return []; }
+  }
+  function setShortlist(list){
+    localStorage.setItem(SHORTLIST_KEY, JSON.stringify(list));
+    renderShortlist();
+  }
+  function toggleShortlist(key){
+    let list = getShortlist();
+    if(list.includes(key)) list = list.filter(k=>k!==key);
+    else list.push(key);
+    setShortlist(list);
+  }
+  function renderShortlist(){
+    const list = getShortlist();
+    const countEl = document.getElementById('shortlist-count');
+    if(list.length > 0){ countEl.textContent = list.length; countEl.classList.remove('hidden'); countEl.classList.add('flex'); }
+    else { countEl.classList.add('hidden'); countEl.classList.remove('flex'); }
+
+    document.querySelectorAll('.save-btn').forEach(btn=>{
+      const isSaved = list.includes(btn.dataset.project);
+      btn.textContent = isSaved ? '♥' : '♡';
+      btn.classList.toggle('text-[var(--gold)]', isSaved);
+    });
+
+    const itemsEl = document.getElementById('shortlist-items');
+    const emptyEl = document.getElementById('shortlist-empty');
+    itemsEl.innerHTML = '';
+    if(list.length === 0){ emptyEl.classList.remove('hidden'); return; }
+    emptyEl.classList.add('hidden');
+    list.forEach(key=>{
+      const p = projectData[key];
+      if(!p) return;
+      const row = document.createElement('div');
+      row.className = 'flex gap-3 border border-[var(--line)] p-3';
+      row.innerHTML = `
+        <img src="${p.image}" alt="${p.title}" class="w-20 h-20 object-cover shrink-0">
+        <div class="flex-1">
+          <p class="font-medium">${p.title}</p>
+          <p class="text-xs text-[var(--gold)] font-mono">${p.price}</p>
+          <p class="text-xs text-[var(--ink-soft)] mt-1">${p.config} · ${p.location}</p>
+        </div>
+        <button class="remove-shortlist text-[var(--ink-soft)] text-lg self-start" data-project="${key}" aria-label="Remove ${p.title} from shortlist">✕</button>
+      `;
+      itemsEl.appendChild(row);
+    });
+    itemsEl.querySelectorAll('.remove-shortlist').forEach(btn=>{
+      btn.addEventListener('click', ()=> toggleShortlist(btn.dataset.project));
+    });
+  }
+  document.querySelectorAll('.save-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> toggleShortlist(btn.dataset.project));
+  });
+  const shortlistDrawer = document.getElementById('shortlist-drawer');
+  document.getElementById('shortlist-btn').addEventListener('click', ()=>{
+    shortlistDrawer.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  });
+  function closeShortlist(){ shortlistDrawer.classList.add('hidden'); document.body.style.overflow = ''; }
+  document.getElementById('shortlist-close').addEventListener('click', closeShortlist);
+  document.getElementById('shortlist-backdrop').addEventListener('click', closeShortlist);
+  renderShortlist();
+
+  // ===== Compare tool =====
+  const compareBar = document.getElementById('compare-bar');
+  const compareModal = document.getElementById('compare-modal');
+  function getChecked(){
+    return Array.from(document.querySelectorAll('.compare-check:checked')).map(c=>c.dataset.project);
+  }
+  function updateCompareBar(){
+    const checked = getChecked();
+    document.getElementById('compare-count').textContent = checked.length;
+    compareBar.classList.toggle('hidden', checked.length < 2);
+  }
+  document.querySelectorAll('.compare-check').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const checked = getChecked();
+      if(checked.length > 3){ cb.checked = false; alert('You can compare up to 3 projects at a time.'); return; }
+      updateCompareBar();
+    });
+  });
+  document.getElementById('compare-clear').addEventListener('click', ()=>{
+    document.querySelectorAll('.compare-check').forEach(cb=> cb.checked = false);
+    updateCompareBar();
+  });
+  document.getElementById('compare-open').addEventListener('click', ()=>{
+    const keys = getChecked();
+    const rows = [
+      ['', ...keys.map(k=>`<strong>${projectData[k].title}</strong>`)],
+      ['Price', ...keys.map(k=>projectData[k].price)],
+      ['Configuration', ...keys.map(k=>projectData[k].config)],
+      ['Location', ...keys.map(k=>projectData[k].location)],
+      ['Area', ...keys.map(k=>projectData[k].area)],
+      ['Possession', ...keys.map(k=>projectData[k].possession)],
+      ['Units Left', ...keys.map(k=>projectData[k].unitsLeft)],
+      ['Status', ...keys.map(k=>projectData[k].status)],
+    ];
+    const tbody = document.getElementById('compare-table-body');
+    tbody.innerHTML = rows.map((row, i)=> `
+      <tr class="${i===0 ? '' : 'border-t border-[var(--line)]'}">
+        ${row.map((cell, j)=> `<td class="py-3 pr-6 ${j===0 ? 'eyebrow text-[var(--ink-soft)] whitespace-nowrap' : ''} ${i===0 ? 'font-display text-lg pb-4' : ''}">${cell}</td>`).join('')}
+      </tr>
+    `).join('');
+    compareModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  });
+  function closeCompareModal(){ compareModal.classList.add('hidden'); document.body.style.overflow = ''; }
+  document.getElementById('compare-modal-close').addEventListener('click', closeCompareModal);
+  compareModal.addEventListener('click', (e)=>{ if(!e.target.closest('.compare-card')) closeCompareModal(); });
+
+  // ===== EMI calculator =====
+  const emiAmount = document.getElementById('emi-amount');
+  const emiRate = document.getElementById('emi-rate');
+  const emiTenure = document.getElementById('emi-tenure');
+  function formatINR(n){
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+  function calcEMI(){
+    const P = parseFloat(emiAmount.value);
+    const annualRate = parseFloat(emiRate.value);
+    const years = parseFloat(emiTenure.value);
+    const r = (annualRate/12)/100;
+    const n = years*12;
+    const emi = (P * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1);
+    const total = emi * n;
+    const interest = total - P;
+    document.getElementById('emi-amount-value').textContent = formatINR(P);
+    document.getElementById('emi-rate-value').textContent = annualRate.toFixed(1) + '%';
+    document.getElementById('emi-tenure-value').textContent = years + ' years';
+    document.getElementById('emi-monthly').textContent = formatINR(emi);
+    document.getElementById('emi-interest').textContent = formatINR(interest);
+    document.getElementById('emi-total').textContent = formatINR(total);
+  }
+  [emiAmount, emiRate, emiTenure].forEach(el=> el.addEventListener('input', calcEMI));
+  calcEMI();
+
+  // Animated counters
+  const counters = document.querySelectorAll('.counter');
+  const countIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        const target = parseInt(el.dataset.count,10);
+        let cur = 0;
+        const step = Math.max(1, Math.floor(target/40));
+        const timer = setInterval(()=>{
+          cur += step;
+          if(cur>=target){ cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        countIo.unobserve(el);
+      }
+    });
+  }, {threshold:.5});
+  counters.forEach(c=>countIo.observe(c));
+</script>
+
+
+<script>
+  // CUSTOM CURSOR LOGIC
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  const label = document.getElementById('cursor-label');
+
+  document.addEventListener('mousemove', (e) => {
+    const x = e.clientX;
+    const y = e.clientY;
+    
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    ring.style.transform = `translate(${x}px, ${y}px)`;
+    label.style.transform = `translate(${x}px, ${y}px)`;
+
+    const target = e.target.closest('a, button, .cursor-target, select, input');
+    if (target) {
+      ring.classList.add('hover');
+      if (target.dataset.cursorLabel) {
+        label.textContent = target.dataset.cursorLabel;
+        label.classList.add('show');
+      }
+    } else {
+      ring.classList.remove('hover');
+      label.classList.remove('show');
+    }
+  });
+
+  // QUIZ LOGIC
+  function startQuiz() {
+    document.getElementById('quiz-intro').classList.add('hidden');
+    document.getElementById('quiz-content').classList.remove('hidden');
+  }
+  function nextStep(step, preference) {
+    // Logic to calculate match based on choice
+    document.getElementById('quiz-content').classList.add('hidden');
+    document.getElementById('quiz-result').classList.remove('hidden');
+    if(preference === 'urban') {
+      document.getElementById('match-name').textContent = "Golden Nest Duplex";
+    } else {
+      document.getElementById('match-name').textContent = "Emerald Heights";
+    }
+  }
+  function resetQuiz() {
+    document.getElementById('quiz-result').classList.add('hidden');
+    document.getElementById('quiz-intro').classList.remove('hidden');
+  }
+
+  // BEFORE/AFTER SLIDER
+  const slider = document.getElementById('before-after-slider');
+  const beforeImg = document.getElementById('before-img');
+  const sliderLine = document.getElementById('slider-line');
+
+  slider.addEventListener('input', (e) => {
+    const val = e.target.value + "%";
+    beforeImg.style.width = val;
+    sliderLine.style.left = val;
+  });
+
+  // REGISTRY CALCULATOR
+  const regValue = document.getElementById('reg-value');
+  const regGender = document.getElementById('reg-gender');
+
+  function calcRegistry() {
+    const val = parseFloat(regValue.value) || 0;
+    const gender = regGender.value;
+    let rate = 12.5; // Default Male
+    if(gender === 'female') rate = 10.5;
+    if(gender === 'joint') rate = 11.5;
+
+    const total = val * (rate / 100);
+    const regFee = val * 0.03;
+    const stamp = total - regFee;
+
+    document.getElementById('total-registry').textContent = '₹' + Math.round(total).toLocaleString('en-IN');
+    document.getElementById('stamp-only').textContent = '₹' + Math.round(stamp).toLocaleString('en-IN');
+    document.getElementById('reg-only').textContent = '₹' + Math.round(regFee).toLocaleString('en-IN');
+  }
+
+  [regValue, regGender].forEach(el => el.addEventListener('input', calcRegistry));
+  calcRegistry();
+
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+  const slider = document.getElementById('before-after-slider');
+  const beforeImgContainer = document.getElementById('before-img');
+  const beforeRawImage = document.getElementById('before-img-raw');
+  const sliderLine = document.getElementById('slider-line');
+  const container = document.querySelector('.before-after-wrap');
+
+  function updateSlider() {
+    const val = slider.value;
+    
+    // 1. Move the clipping container
+    beforeImgContainer.style.width = `${val}%`;
+    
+    // 2. Move the decorative line
+    sliderLine.style.left = `${val}%`;
+    
+    // 3. Keep the "Before" image width equal to the container's width 
+    // so it doesn't look like it's being squeezed
+    const containerWidth = container.offsetWidth;
+    beforeRawImage.style.width = `${containerWidth}px`;
+  }
+
+  // Run on input
+  slider.addEventListener('input', updateSlider);
+
+  // Run on window resize to ensure the inner image width stays synced
+  window.addEventListener('resize', updateSlider);
+
+  // Initial call to set correct width on load
+  updateSlider();
+});
+</script>
+</body>
+</html>
